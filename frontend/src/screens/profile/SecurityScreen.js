@@ -65,11 +65,16 @@ export default function SecurityScreen({ navigation }) {
           style: 'destructive',
           onPress: async () => {
             try {
-              console.log('Attempting to delete account...');
-              const response = await api.delete('/auth/delete-account');
-              console.log('Delete account response:', response.data);
+              console.log('🔴 Starting account deletion...');
+              console.log('📡 API Base URL:', api.api.defaults.baseURL);
+              console.log('🔑 Auth Token Present:', !!api.api.defaults.headers.common['Authorization']);
               
+              const response = await api.delete('/auth/delete-account');
+              console.log('✅ Delete account response:', response.data);
+              
+              console.log('🔴 Logging out...');
               await logout();
+              console.log('✅ Logout complete');
               
               Alert.alert(
                 'Compte supprimé',
@@ -78,6 +83,7 @@ export default function SecurityScreen({ navigation }) {
                   {
                     text: 'OK',
                     onPress: () => {
+                      console.log('✅ Resetting navigation...');
                       navigation.reset({
                         index: 0,
                         routes: [{ name: 'MainTabs' }],
@@ -87,8 +93,10 @@ export default function SecurityScreen({ navigation }) {
                 ]
               );
             } catch (error) {
-              console.error('Error deleting account:', error);
-              console.error('Error response:', error.response?.data);
+              console.error('❌ Delete account error:', error.message);
+              console.error('❌ Error status:', error.response?.status);
+              console.error('❌ Error data:', error.response?.data);
+              console.error('❌ Full error:', error);
               Alert.alert('Erreur', error.response?.data?.message || 'Impossible de supprimer le compte');
             }
           },

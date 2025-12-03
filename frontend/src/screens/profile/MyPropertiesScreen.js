@@ -49,18 +49,24 @@ export default function MyPropertiesScreen({ navigation }) {
           style: 'destructive',
           onPress: async () => {
             try {
-              console.log('Deleting property:', id);
-              console.log('Auth token:', !!api.api.defaults.headers.common['Authorization']);
+              console.log('🔴 Starting property deletion...');
+              console.log('📋 Property ID:', id);
+              console.log('📡 API Base URL:', api.api.defaults.baseURL);
+              console.log('🔑 Auth Token Present:', !!api.api.defaults.headers.common['Authorization']);
+              console.log('🔑 Auth Token Value:', api.api.defaults.headers.common['Authorization']?.substring(0, 20) + '...');
               
               const response = await api.delete(`/properties/${id}`);
-              console.log('Delete response:', response.data);
+              console.log('✅ Delete response:', response.data);
               
               setProperties(properties.filter(p => p.id !== id));
               Alert.alert('Succès', 'Propriété supprimée avec succès');
+              console.log('✅ Property deleted and list updated');
             } catch (error) {
-              console.error('Error deleting property:', error);
-              console.error('Error response:', error.response?.data);
-              console.error('Error status:', error.response?.status);
+              console.error('❌ Delete property error:', error.message);
+              console.error('❌ Error status:', error.response?.status);
+              console.error('❌ Error data:', error.response?.data);
+              console.error('❌ Error config URL:', error.config?.url);
+              console.error('❌ Full error:', error);
               Alert.alert('Erreur', error.response?.data?.message || 'Impossible de supprimer la propriété');
             }
           },

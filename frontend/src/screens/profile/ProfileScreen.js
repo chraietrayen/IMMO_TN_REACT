@@ -86,11 +86,19 @@ export default function ProfileScreen({ navigation }) {
         { 
           text: 'Déconnexion', 
           onPress: async () => {
-            await logout();
-            navigation.reset({
-              index: 0,
-              routes: [{ name: 'MainTabs' }],
-            });
+            try {
+              console.log('🔴 Starting logout process...');
+              await logout();
+              console.log('✅ Logout successful, resetting navigation...');
+              navigation.reset({
+                index: 0,
+                routes: [{ name: 'MainTabs' }],
+              });
+              console.log('✅ Navigation reset complete');
+            } catch (error) {
+              console.error('❌ Logout error:', error);
+              Alert.alert('Erreur', 'Une erreur est survenue lors de la déconnexion');
+            }
           }, 
           style: 'destructive' 
         },
